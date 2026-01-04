@@ -1,0 +1,17 @@
+{
+  "name": "second-press-game",
+  "version": "1.0.0",
+  "description": "1. 按「開始」\r 2. 心裡默數到目標秒數\r 3. 再按一次「停止」\r 4. 看誤差（Error）誰最小誰贏",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "live-server . --port=3000 --open=/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

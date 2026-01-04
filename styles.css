@@ -1,0 +1,219 @@
+:root{
+  --bg:#000;
+  --on:#ff0000;
+  --off:#220000;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  width:100vw;
+  height:100vh;
+  background:#000;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* 舞台 */
+.stage{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ===== 標題（放大） ===== */
+.title{
+  margin-bottom:3vh;
+  font-size: clamp(2rem, 3.2vw, 15rem);
+  opacity:.85;
+  letter-spacing:.4em;
+}
+
+/* 顯示器底板 */
+.display{
+  width:96vw;
+  height:50vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:4vw;
+  padding:4vh 4vw;
+  background:#050505;
+  border-radius:1vw;
+}
+
+/* 單一數字 */
+.digit{
+  position:relative;
+  width:13vw;
+  height:32vh;
+}
+
+/* 共用段 */
+.seg{
+  position:absolute;
+  background:var(--off);
+}
+
+.seg.on{
+  background:var(--on);
+}
+
+/* ========= 橫段 ========= */
+.seg.a,
+.seg.g,
+.seg.d{
+  left:18%;
+  width:64%;
+  height:2.2vh;
+}
+
+.seg.a{ top:2vh; }
+.seg.g{ top:calc(50% - 1.1vh); }
+.seg.d{ bottom:2vh; }
+
+/* ========= 直段（上下分離） ========= */
+:root{
+  --v-h: calc(50% - 6vh);
+  --v-w: 2.2vh;
+}
+
+/* 左上 f */
+.seg.f{
+  left:1.2vh;
+  top:4.2vh;
+  width:var(--v-w);
+  height:var(--v-h);
+}
+
+/* 右上 b */
+.seg.b{
+  right:1.2vh;
+  top:4.2vh;
+  width:var(--v-w);
+  height:var(--v-h);
+}
+
+/* 左下 e */
+.seg.e{
+  left:1.2vh;
+  bottom:4.2vh;
+  width:var(--v-w);
+  height:var(--v-h);
+}
+
+/* 右下 c */
+.seg.c{
+  right:1.2vh;
+  bottom:4.2vh;
+  width:var(--v-w);
+  height:var(--v-h);
+}
+
+/* ========= 斜切端點 ========= */
+.seg::before,
+.seg::after{
+  content:"";
+  position:absolute;
+  width:0;
+  height:0;
+  border-style:solid;
+}
+
+/* 橫段 */
+.seg.a::before,
+.seg.g::before,
+.seg.d::before{
+  left:-1.1vh;
+  border-width:1.1vh 1.1vh 1.1vh 0;
+  border-color:transparent var(--off) transparent transparent;
+}
+.seg.a::after,
+.seg.g::after,
+.seg.d::after{
+  right:-1.1vh;
+  border-width:1.1vh 0 1.1vh 1.1vh;
+  border-color:transparent transparent transparent var(--off);
+}
+
+/* 直段 */
+.seg.f::before,
+.seg.b::before,
+.seg.e::before,
+.seg.c::before{
+  top:-1.1vh;
+  border-width:0 1.1vh 1.1vh 1.1vh;
+  border-color:transparent transparent var(--off) transparent;
+}
+.seg.f::after,
+.seg.b::after,
+.seg.e::after,
+.seg.c::after{
+  bottom:-1.1vh;
+  border-width:1.1vh 1.1vh 0 1.1vh;
+  border-color:var(--off) transparent transparent transparent;
+}
+
+/* 亮段同步 */
+.seg.on::before{
+  border-color:transparent var(--on) transparent transparent;
+}
+.seg.on::after{
+  border-color:transparent transparent transparent var(--on);
+}
+.seg.f.on::before,
+.seg.b.on::before,
+.seg.e.on::before,
+.seg.c.on::before{
+  border-color:transparent transparent var(--on) transparent;
+}
+.seg.f.on::after,
+.seg.b.on::after,
+.seg.e.on::after,
+.seg.c.on::after{
+  border-color:var(--on) transparent transparent transparent;
+}
+
+/* 小數點 */
+.dot{
+  width:2.4vh;
+  height:2.4vh;
+  border-radius:50%;
+  background:var(--on);
+  margin-top:14vh;
+}
+
+/* ===== 按鈕（完整加回來） ===== */
+.buttons{
+  margin-top:4vh;
+  display:flex;
+  gap:4vw;
+}
+
+.buttons button{
+  min-width:16vw;
+  padding:1.8vh 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  border-radius:.6vw;
+  border:1px solid #333;
+  background:#111;
+  color:#eee;
+  cursor:pointer;
+}
+
+/* START */
+.buttons .start{
+  background:#b00000;
+  border-color:#ff0000;
+  color:#fff;
+}
+
+/* RESET */
+.buttons .reset{
+  background:#111;
+  color:#ddd;
+}
